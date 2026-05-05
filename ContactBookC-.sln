@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1B738FCF-29E5-4A31-BA5D-1AA4915EE6E9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactBook", "src\ContactBook\ContactBook.csproj", "{28A756EE-907D-4682-B730-618448F6BB6A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{629E39F6-DA2B-4D36-A4A3-B9108E7A48FF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactBook.test", "tests\ContactBook.Test\ContactBook.test.csproj", "{337473B7-058E-4971-B709-CD67E72057DD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{28A756EE-907D-4682-B730-618448F6BB6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28A756EE-907D-4682-B730-618448F6BB6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28A756EE-907D-4682-B730-618448F6BB6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28A756EE-907D-4682-B730-618448F6BB6A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{337473B7-058E-4971-B709-CD67E72057DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{337473B7-058E-4971-B709-CD67E72057DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{337473B7-058E-4971-B709-CD67E72057DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{337473B7-058E-4971-B709-CD67E72057DD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{28A756EE-907D-4682-B730-618448F6BB6A} = {1B738FCF-29E5-4A31-BA5D-1AA4915EE6E9}
+		{337473B7-058E-4971-B709-CD67E72057DD} = {629E39F6-DA2B-4D36-A4A3-B9108E7A48FF}
+	EndGlobalSection
+EndGlobal
