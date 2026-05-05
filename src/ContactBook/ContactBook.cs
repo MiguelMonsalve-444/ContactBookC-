@@ -1,4 +1,5 @@
 
+using System.Drawing;
 using System.Runtime.InteropServices;
 
 namespace ContactBook;
@@ -13,7 +14,6 @@ public class ContactBook
     
     public const string GOTO_PAGE = "G";
 
-    
     public const string PAGE_SIZE = "S";
     
     public const string CREATE_CONTACT = "C";
@@ -43,10 +43,10 @@ public class ContactBook
     };
     
     
-    
-    public ContactBook()
+    private List<Contact> allContacts;
+    public ContactBook(List<Contact> contacts = null!)
   {
-    
+    allContacts = (contacts == null) ? new List<Contact>() : contacts;
   }
 
   public void start()
@@ -77,7 +77,53 @@ public class ContactBook
 
     private void ShowContacts()
     {
-        
+        Console.Clear();
+    
+        if(allContacts.Count <= 0)
+        {
+            Console.WriteLine("No contacts found.");
+        }
+        else
+        {   
+           int indexCol = Math.Max("Index".Length, allContacts.Count.ToString().Length);
+           int fnameCol = Math.Max("First Name".Length, allContacts.Max(c => c.GetFname()?.Length ?? 0));
+           int lnameCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));
+           int phoneCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));
+           int emailCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));         
+            
+
+            Console.WriteLine("" + 
+                "{0, "+ -indexCol + "}  " +
+                "{1, "+ -fnameCol + "}  " +
+                "{2, "+ -lnameCol + "}  " +
+                "{3, "+ -phoneCol + "}  " +
+                "{4, "+ -emailCol + "}  ",
+                "#", "First Name", "Last Name", "Phone", "Email");
+                Console.WriteLine(new string('-', (indexCol+2+fnameCol+2+lnameCol+2+phoneCol+2+emailCol)));
+           
+            int n = allContacts.Count;
+            int page = 1;
+            int size = 10;
+            int pageCount = (int) Math.Max(1, Math.Ceiling(n/(double)size));
+            int s = Math.Clamp((page - 1) * size, 0, n);
+            int e = Math.Clamp(s * size, 0, n);
+
+            for(int i = 0; i < allContacts.Count; i++)
+            {
+                Contact c = allContacts[i];
+                Console.WriteLine("" + 
+                "{0, "+ -indexCol + "}  " +
+                "{1, "+ -fnameCol + "}  " +
+                "{2, "+ -lnameCol + "}  " +
+                "{3, "+ -phoneCol + "}  " +
+                "{4, "+ -emailCol + "}  ",
+                i+1, c.GetFname(), c.GetLname(), c.GetPhone(), c.GetEmail());
+                
+                Console.WriteLine();
+                
+            }
+            Console.WriteLine($"Page {page} of {pageCount} ({s}-{e} of {n})");
+        }
     }
 
     private void ShowInputOptions()
