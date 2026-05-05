@@ -139,8 +139,7 @@ public class ContactBook
 
     private object GetInput()
     {
-        return " ";
-
+        return Console.ReadLine()!.ToUpper();
     }
 
     private bool IsValidInput(string input)
