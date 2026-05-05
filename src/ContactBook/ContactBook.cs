@@ -106,9 +106,9 @@ public class ContactBook
             int size = 10;
             int pageCount = (int) Math.Max(1, Math.Ceiling(n/(double)size));
             int s = Math.Clamp((page - 1) * size, 0, n);
-            int e = Math.Clamp(s * size, 0, n);
+            int e = Math.Clamp(s + size, 0, n);
 
-            for(int i = 0; i < allContacts.Count; i++)
+            for(int i = s; i < e; i++)
             {
                 Contact c = allContacts[i];
                 Console.WriteLine("" + 
@@ -117,12 +117,12 @@ public class ContactBook
                 "{2, "+ -lnameCol + "}  " +
                 "{3, "+ -phoneCol + "}  " +
                 "{4, "+ -emailCol + "}  ",
-                i+1, c.GetFname(), c.GetLname(), c.GetPhone(), c.GetEmail());
+                (i + 1) , c.GetFname(), c.GetLname(), c.GetPhone(), c.GetEmail());
                 
                 Console.WriteLine();
                 
             }
-            Console.WriteLine($"Page {page} of {pageCount} ({s}-{e} of {n})");
+            Console.WriteLine($"Page {page} of {pageCount} ({size + 1}-{e} of {n})");
         }
     }
 
@@ -144,6 +144,13 @@ public class ContactBook
 
     private bool IsValidInput(string input)
     {
+
+        if(!COMMANDS.Contains(input))
+        {
+            Console.WriteLine("Error: Invalid input. Please try again.");
+            PressEnterToContinue();
+            return false;
+        }
         return true;
     }
 
