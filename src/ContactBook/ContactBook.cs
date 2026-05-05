@@ -9,7 +9,7 @@ public class ContactBook
     
     public const string NEXT_PAGE = "+";
     
-    public const string PREVIEW_PAGE = "-";
+    public const string PREV_PAGE = "-";
 
     
     public const string GOTO_PAGE = "G";
@@ -29,7 +29,7 @@ public class ContactBook
     public readonly string[]  COMMANDS = new string []
     {
         NEXT_PAGE,
-        PREVIEW_PAGE,
+        PREV_PAGE,
         GOTO_PAGE,
         PAGE_SIZE,
         CREATE_CONTACT,
@@ -128,7 +128,13 @@ public class ContactBook
 
     private void ShowInputOptions()
     {
-        
+        string  inputOptions = " "
+    + $"[{NEXT_PAGE}] Next Page |[{CREATE_CONTACT}] Create Contact | [{DELETE_CONTACT}] Delete Contact | \n"
+    + $"[{PREV_PAGE}] Prev Page |[{REVIEW_CONTACT}] Review Contact | [{FIND_CONTACT}] Find Contact | [{PAGE_SIZE}] | Change Page Size | \n"
+    + $"[{GOTO_PAGE}] Go To Page|[{UPDATE_CONTACT}] Update Contact |[{ORDER_CONTACT}] Order Contacts | [{DUPLICATE_CONTACT}] Duplicate Contact | [{EXIT}] Exit  \n"
+    + $" \n "; 
+    Console.WriteLine(); 
+    Console.WriteLine(inputOptions);
     }
 
     private object GetInput()
