@@ -284,13 +284,31 @@ public class ContactBook
         {
             Console.WriteLine("Operation cancelled: Contact not created.");
         }
+            PressEnterToContinue();
        
 
     }
-
     private void ReviewContact()
     {
+          int index = Getint("Enter index ", 1, allContacts.Count) - 1;
+            ReviewContact(index);
+            PressEnterToContinue();
+    }
+    private void ReviewContact(int index)
+    {
+        Contact c = allContacts[index];
+        Console.Clear();
         Console.WriteLine("Review Contact");
+        Console.WriteLine(new string('#', 80));
+        Console.WriteLine();
+        
+        Console.WriteLine($"First Name: {c.GetFname()}");
+        Console.WriteLine($"Last Name: {c.GetLname()}");        
+        Console.WriteLine($"Phone: {c.GetPhone()}");
+        Console.WriteLine($"Email: {c.GetEmail()}");
+
+        Console.WriteLine();
+        PressEnterToContinue();
     }
 
     private void UpdateContact()
