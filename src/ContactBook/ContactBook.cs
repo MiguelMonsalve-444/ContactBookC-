@@ -273,7 +273,9 @@ public class ContactBook
           string phone = Console.ReadLine() !;
         Console.Write("Enter Email: ");
           string email = Console.ReadLine() !;
-        
+
+        Console.Clear();
+
         if(Confirm("Do yo want to create this contact?", YES))
         {
               Contact c = new Contact(fname, lname, phone, email);
@@ -313,9 +315,76 @@ public class ContactBook
 
     private void UpdateContact()
     {
-        Console.WriteLine("Update Contact");
-    }
+        int index = Getint("Enter Index ", 1, allContacts.Count) - 1;
+        
+        Console.Clear();
 
+        Console.WriteLine("Update Contact");
+        Console.WriteLine(new string('#', 80));
+        Console.WriteLine();
+        UpdateContact(index);
+        PressEnterToContinue();
+    }
+    private void UpdateContact(int index)
+    {
+        Contact c = allContacts[index];
+
+        Console.Clear();
+
+        ReviewContact(index);
+
+         string fname = GetOption($"First Name: {c.GetFname()} | Change?", YES_NO, NO) == YES ? Console.ReadLine()! : c.GetFname()!;
+        string lname = GetOption($"Last Name: {c.GetLname()} | Change?", YES_NO, NO) == YES ? Console.ReadLine()! : c.GetLname()!;
+        string phone = GetOption($"Phone: {c.GetPhone()} | Change?", YES_NO, NO) == YES ? Console.ReadLine()! : c.GetPhone()!;
+        string email = GetOption($"Email: {c.GetEmail()} | Change?", YES_NO, NO) == YES ? Console.ReadLine()! : c.GetEmail()!;
+       
+      
+        
+
+        if(Confirm("Do you want to update the first name?", YES))
+        {   
+            Console.Write("Enter new first name: ");
+            fname = Console.ReadLine()!;
+            
+        }
+        if(Confirm("Do you want to update the last name?", YES))
+        {   
+            Console.Write("Enter new last name: ");
+            lname = Console.ReadLine()!;
+           
+        }
+
+        if(Confirm("Do you want to update the phone?", YES))
+        {   
+            Console.Write("Enter new phone: ");
+            phone = Console.ReadLine()!;
+            
+        }
+
+        if(Confirm("Do you want to update the email?", YES))
+        {   
+            Console.Write("Enter new email: ");
+            email = Console.ReadLine()!;
+            
+        }
+        Console.Clear();
+
+        if(Confirm("Do you want to update this contact?", YES))
+        {
+            c.SetFname(fname);
+            c.SetLname(lname);
+            c.SetPhone(phone);
+            c.SetEmail(email);
+            Console.WriteLine("Operation successful: Contact updated.");
+        }
+        else
+        {
+            Console.WriteLine("Operation cancelled: Contact not updated.");
+        }
+
+        Console.WriteLine();
+        PressEnterToContinue();
+    }
     private void DeleteContact()
     {
         Console.WriteLine("Delete Contact");
