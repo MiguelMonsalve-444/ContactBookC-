@@ -1,4 +1,5 @@
 
+using System.Data;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks.Dataflow;
@@ -43,9 +44,15 @@ public class ContactBook
     
     
     private List<Contact> allContacts;
+    private int page;
+    private int size;
+    private bool IsExit = false;
     public ContactBook(List<Contact> contacts = null!)
   {
     allContacts = (contacts == null) ? new List<Contact>() : contacts;
+    page = 1;
+    size = 10;
+
   }
 
   public void start()
@@ -76,54 +83,65 @@ public class ContactBook
 
     private void ShowContacts()
     {
+        ShowContacts(allContacts, page, size);
+    }
+
+    private void ShowContacts(List<Contact> contacts, int page, int size)
+    {
+       
         Console.Clear();
     
-        if(allContacts.Count <= 0)
+        if(contacts.Count <= 0)
         {
             Console.WriteLine("No contacts found.");
         }
         else
-        {   
-           int indexCol = Math.Max("Index".Length, allContacts.Count.ToString().Length);
-           int fnameCol = Math.Max("First Name".Length, allContacts.Max(c => c.GetFname()?.Length ?? 0));
-           int lnameCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));
-           int phoneCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));
-           int emailCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));         
-            
+        {
+            int indexCol = Math.Max("Index".Length, allContacts.Count.ToString().Length);
+            int fnameCol = Math.Max("First Name".Length, allContacts.Max(c => c.GetFname()?.Length ?? 0));
+            int lnameCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));
+            int phoneCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));
+            int emailCol = Math.Max("Last Name".Length, allContacts.Max(c => c.GetLname()?.Length ?? 0));
 
-            Console.WriteLine("" + 
-                "{0, "+ -indexCol + "}  " +
-                "{1, "+ -fnameCol + "}  " +
-                "{2, "+ -lnameCol + "}  " +
-                "{3, "+ -phoneCol + "}  " +
-                "{4, "+ -emailCol + "}  ",
+
+            Console.WriteLine("" +
+                "{0, " + -indexCol + "}  " +
+                "{1, " + -fnameCol + "}  " +
+                "{2, " + -lnameCol + "}  " +
+                "{3, " + -phoneCol + "}  " +
+                "{4, " + -emailCol + "}  ",
                 "#", "First Name", "Last Name", "Phone", "Email");
-                Console.WriteLine(new string('-', (indexCol+2+fnameCol+2+lnameCol+2+phoneCol+2+emailCol)));
-           
+            Console.WriteLine(new string('-', (indexCol + 2 + fnameCol + 2 + lnameCol + 2 + phoneCol + 2 + emailCol)));
+
             int n = allContacts.Count;
-            int page = 1;
-            int size = 10;
-            int pageCount = (int) Math.Max(1, Math.Ceiling(n/(double)size));
+            int pageCount = PageCount(contacts,size);
             int s = Math.Clamp((page - 1) * size, 0, n);
             int e = Math.Clamp(s + size, 0, n);
 
-            for(int i = s; i < e; i++)
+            for (int i = s; i < e; i++)
             {
                 Contact c = allContacts[i];
-                Console.WriteLine("" + 
-                "{0, "+ -indexCol + "}  " +
-                "{1, "+ -fnameCol + "}  " +
-                "{2, "+ -lnameCol + "}  " +
-                "{3, "+ -phoneCol + "}  " +
-                "{4, "+ -emailCol + "}  ",
-                (i + 1) , c.GetFname(), c.GetLname(), c.GetPhone(), c.GetEmail());
-                
-                Console.WriteLine();
-                
+                Console.WriteLine("" +
+                "{0, " + -indexCol + "}  " +
+                "{1, " + -fnameCol + "}  " +
+                "{2, " + -lnameCol + "}  " +
+                "{3, " + -phoneCol + "}  " +
+                "{4, " + -emailCol + "}  ",
+                (i + 1), c.GetFname(), c.GetLname(), c.GetPhone(), c.GetEmail());
+
+             
+
             }
-            Console.WriteLine($"Page {page} of {pageCount} ({size + 1}-{e} of {n})");
+            for(int i = e; i < size - e + s; i++)
+            {
+                Console.WriteLine();
+            }
+               Console.WriteLine();
+               Console.WriteLine($"Page {page} of {pageCount} ({size + 1}-{e} of {n})");
         }
     }
+
+    
 
     private void ShowInputOptions()
     {
@@ -202,12 +220,24 @@ public class ContactBook
 
     private void NextPage()
     {
-        Console.WriteLine("Next Page");
+        NextPage(allContacts,ref page, size);
+        
     }
+    private void NextPage(List<Contact> contacts, ref int Page, int size)
+    {
+      
+        Page = Math.Clamp(Page + 1, 1, PageCount(contacts, size));
+    }
+
 
     private void PrevPage()
     {
-        Console.WriteLine("Prev Page");
+        PrevPage(allContacts, ref page, size);
+    }
+
+     private void PrevPage( List<Contact> contacts, ref int page, int size)
+    {
+        page = Math.Clamp(page - 1, 1, PageCount(allContacts, size));
     }
 
     private void GoToPage()
@@ -257,10 +287,10 @@ public class ContactBook
 
     private void Exit()
     {
-        Console.WriteLine("Exit");
+        IsExit = true;
     }
 
-    private string GetOptions(string prompt, string[] validOptions, string defaultOption )
+    private string GetOption(string prompt, string[] validOptions, string defaultOption )
     {
         string options = string.Join(" | ", validOptions);
         Console.WriteLine(prompt + $" [{options}] (default: {defaultOption})");
@@ -278,23 +308,29 @@ public class ContactBook
         return option;
     }
 
-    private bool Confirm(string prompt, string defaultOption = NO)
-    {
-        return GetOptions(prompt, YES_NO, defaultOption) == YES;
-    }
+   
 
     private void ShowExitScreen()
     {
-        
+        Console.Clear();
+        Console.WriteLine("Thank you for using Miguel's Contact Book. Goodbye!");
     }
     private bool confirmExit()
     {
-        return Confirm("Are you sure you want to exit?", NO);
+        return (IsExit) ? IsExit = Confirm("Are you sure you want to exit?", NO) : false;
     }
 
     private void PressEnterToContinue()
     {
         Console.WriteLine("Press enter to continue...");
         while(Console.ReadKey(true).Key != ConsoleKey.Enter);
+    } 
+    private bool Confirm(string prompt, string defaultOption = NO)
+    {
+        return GetOption(prompt, YES_NO, defaultOption) == YES;
+    }
+    private static int PageCount(List<Contact> contacts, int size)
+    {
+        return (int) Math.Max(1, Math.Ceiling(contacts.Count/(double)size));
     }
 }
