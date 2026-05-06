@@ -250,7 +250,13 @@ public class ContactBook
     }
     private void PageSize()
     {
-        Console.WriteLine("Change Page Size");
+        PageSize(ref page, ref size);
+    }
+    private void PageSize(ref int page, ref int size)
+    {
+        int max = Console.WindowHeight - 10;
+        size = Getint("Enter page size", 1, allContacts.Count);
+         page = 1;
     }
 
     private void CreateContact()
