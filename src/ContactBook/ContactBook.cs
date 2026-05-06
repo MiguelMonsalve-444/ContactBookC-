@@ -1,21 +1,21 @@
 
 using System.Drawing;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks.Dataflow;
 
 namespace ContactBook;
 
 public class ContactBook
 {
-    
+    public const string YES = "Y";
+    public const string NO = "N";
+
+
+    public readonly string[] YES_NO = new string[] { YES, NO };
     public const string NEXT_PAGE = "+";
-    
     public const string PREV_PAGE = "-";
-
-    
     public const string GOTO_PAGE = "G";
-
     public const string PAGE_SIZE = "S";
-    
     public const string CREATE_CONTACT = "C";
     public const string REVIEW_CONTACT = "R";
     public const string UPDATE_CONTACT = "U";
@@ -23,7 +23,6 @@ public class ContactBook
     public const string FIND_CONTACT = "F";
     public const string ORDER_CONTACT = "O";
     public const string DUPLICATE_CONTACT = "M";
-
     public const string EXIT = "E";
 
     public readonly string[]  COMMANDS = new string []
@@ -156,15 +155,141 @@ public class ContactBook
 
  private void proccesInput(string input)
     {
-        
+        switch (input)
+        {
+            case NEXT_PAGE:
+             NextPage();
+             break;
+            case PREV_PAGE:
+             PrevPage();
+             break;
+            case GOTO_PAGE:
+             GoToPage();
+            break;
+            case PAGE_SIZE: 
+            PageSize();
+            break;
+            case CREATE_CONTACT: 
+            CreateContact();
+            break;
+            case REVIEW_CONTACT: 
+            ReviewContact();
+            break;
+            case UPDATE_CONTACT: 
+            UpdateContact();
+            break;   
+            case DELETE_CONTACT: 
+            DeleteContact();
+            break;
+            case FIND_CONTACT: 
+            FindContact();
+            break;
+            case ORDER_CONTACT: 
+            OderContect
+            ();
+            break;
+            case DUPLICATE_CONTACT:
+             DuplicateContact();
+             break;
+            case EXIT:
+              Exit();
+                break;
+                default:
+                Console.WriteLine("Error: Invalid input. Please try again.");
+                break;
+        }
     }
+
+    private void NextPage()
+    {
+        Console.WriteLine("Next Page");
+    }
+
+    private void PrevPage()
+    {
+        Console.WriteLine("Prev Page");
+    }
+
+    private void GoToPage()
+    {
+        Console.WriteLine("Go To Page");
+    }
+
+    private void PageSize()
+    {
+        Console.WriteLine("Change Page Size");
+    }
+
+    private void CreateContact()
+    {
+        Console.WriteLine("Create Contact");
+    }
+
+    private void ReviewContact()
+    {
+        Console.WriteLine("Review Contact");
+    }
+
+    private void UpdateContact()
+    {
+        Console.WriteLine("Update Contact");
+    }
+
+    private void DeleteContact()
+    {
+        Console.WriteLine("Delete Contact");
+    }
+
+    private void FindContact()
+    {
+        Console.WriteLine("Find Contact");
+    }
+
+    private void OderContect()
+    {
+        Console.WriteLine("Order Contact");
+    }
+
+    private void DuplicateContact()
+    {
+        Console.WriteLine("Duplicate Contact");
+    }
+
+    private void Exit()
+    {
+        Console.WriteLine("Exit");
+    }
+
+    private string GetOptions(string prompt, string[] validOptions, string defaultOption )
+    {
+        string options = string.Join(" | ", validOptions);
+        Console.WriteLine(prompt + $" [{options}] (default: {defaultOption})");
+        string option = Console.ReadLine()!.ToUpper();
+
+        if(string.IsNullOrWhiteSpace(option)) {option = defaultOption;}
+
+         while(!validOptions.Contains(option))
+        {
+                Console.WriteLine("Error: Invalid input. Please try again.");
+                Console.WriteLine(prompt);
+                option = Console.ReadLine()!.ToUpper();
+                if(string.IsNullOrWhiteSpace(option)) {option = defaultOption;}
+        }
+        return option;
+    }
+
+    private bool Confirm(string prompt, string defaultOption = NO)
+    {
+        return GetOptions(prompt, YES_NO, defaultOption) == YES;
+    }
+
     private void ShowExitScreen()
     {
         
     }
     private bool confirmExit()
     {
-        return true;
+        return Confirm("Are you sure you want to exit?", NO);
     }
 
     private void PressEnterToContinue()
