@@ -1,6 +1,7 @@
 
 using System.Data;
 using System.Drawing;
+using System.Formats.Asn1;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks.Dataflow;
 
@@ -239,12 +240,14 @@ public class ContactBook
     {
         page = Math.Clamp(page - 1, 1, PageCount(allContacts, size));
     }
-
-    private void GoToPage()
+    private void GoToPage( )
     {
-        Console.WriteLine("Go To Page");
+        GoToPage(allContacts, ref page, size);
     }
-
+    private void GoToPage(List<Contact> contacts, ref int page, int size)
+    {
+        page  = Getint("Enter page", 1, PageCount(contacts, size));
+    }
     private void PageSize()
     {
         Console.WriteLine("Change Page Size");
@@ -290,6 +293,25 @@ public class ContactBook
         IsExit = true;
     }
 
+    private int Getint(string prompt, int min, int max )
+    {
+        string options = $"{min}-{max}";
+        Console.WriteLine(prompt + $" [{options}]");
+        string answer = Console.ReadLine()!;
+        int value;
+
+       
+
+         while(!int.TryParse(answer, out value) || value < min || value > max)
+        {
+                Console.WriteLine("Error: Invalid input. Please try again.");
+                Console.WriteLine(prompt + $" [{options}]");
+                answer = Console.ReadLine()!.ToUpper();
+
+                
+        }
+        return value;
+    }
     private string GetOption(string prompt, string[] validOptions, string defaultOption )
     {
         string options = string.Join(" | ", validOptions);
