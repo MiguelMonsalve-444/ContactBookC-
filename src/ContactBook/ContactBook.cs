@@ -45,12 +45,14 @@ public class ContactBook
     
     
     private List<Contact> allContacts;
+    private List<Contact> FilteredContacts;
     private int page;
     private int size;
     private bool IsExit = false;
     public ContactBook(List<Contact> contacts = null!)
   {
     allContacts = (contacts == null) ? new List<Contact>() : contacts;
+    FilteredContacts = allContacts;
     page = 1;
     size = 10;
 
@@ -419,9 +421,20 @@ public class ContactBook
 
     private void FindContact()
     {
-        Console.WriteLine("Find Contact");
-    }
+        Console.Write("Enter search term(clear): ");
+        string searchTerm = Console.ReadLine()!.ToLower();
 
+        if(Confirm("DO you want to search contacts?", YES))
+         {  FilteredContacts = allContacts.FindAll(c => 
+             (c.GetFname()+c.GetLname()+c.GetPhone()+c.GetEmail()).ToLower().Contains(searchTerm));
+
+            page = 1;
+            Console.WriteLine("Operation successful: Contact searched.");
+        } else
+        {
+            Console.WriteLine("Operation cancelled: Contact not searched.");
+        }
+    }
     private void OderContect()
     {
         Console.WriteLine("Order Contact");
