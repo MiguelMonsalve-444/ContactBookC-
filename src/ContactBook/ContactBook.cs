@@ -86,6 +86,7 @@ public class ContactBook
 
     private void ShowContacts()
     {
+        Console.Clear();
         ShowContacts(allContacts, page, size);
     }
 
@@ -124,6 +125,7 @@ public class ContactBook
             for (int i = s; i < e; i++)
             {
                 Contact c = allContacts[i];
+
                 Console.WriteLine("" +
                 "{0, " + -indexCol + "}  " +
                 "{1, " + -fnameCol + "}  " +
@@ -210,7 +212,7 @@ public class ContactBook
             ();
             break;
             case DUPLICATE_CONTACT:
-             DuplicateContact();
+             DeduplicateContacts();
              break;
             case EXIT:
               Exit();
@@ -295,12 +297,13 @@ public class ContactBook
     private void ReviewContact()
     {
           int index = Getint("Enter index ", 1, allContacts.Count) - 1;
-            ReviewContact(index);
+            ReviewContact(FilteredContacts,index);
             PressEnterToContinue();
     }
-    private void ReviewContact(int index)
+    private void ReviewContact(List<Contact> contacts, int index)
     {
         Contact c = allContacts[index];
+
         Console.Clear();
         Console.WriteLine("Review Contact");
         Console.WriteLine(new string('#', 80));
@@ -333,7 +336,7 @@ public class ContactBook
 
         Console.Clear();
 
-        ReviewContact(index);
+        ReviewContact(FilteredContacts,index);
 
          string fname = GetOption($"First Name: {c.GetFname()} | Change?", YES_NO, NO) == YES ? Console.ReadLine()! : c.GetFname()!;
         string lname = GetOption($"Last Name: {c.GetLname()} | Change?", YES_NO, NO) == YES ? Console.ReadLine()! : c.GetLname()!;
@@ -406,7 +409,7 @@ public class ContactBook
     {
         Contact c = allContacts[index];
         
-        ReviewContact(index);
+        ReviewContact(FilteredContacts,index);
         if(Confirm("Do you want to delete this contact?", NO))
         {
             allContacts.Remove(c);
@@ -449,10 +452,82 @@ public class ContactBook
         FilteredContacts.Sort(ccp);
     }
 
-    private void DuplicateContact()
+    private void DeduplicateContacts()
     {
-        Console.WriteLine("Duplicate Contact");
-    }
+        List<List<Contact>> duplicategroups = ContactMerger.FindDuplicates(allContacts, new ContactComparer(ContactComparer.SortType.Phone).GetSortType());
+        List<Contact> temp = new List<Contact>();
+        foreach(var group in  duplicategroups)
+        {
+         
+          
+          if(group.Count > 1)
+          {
+             Console.Clear();
+             Console.WriteLine("Duplicate Contacts Found:");
+             Console.WriteLine(new string('#', 80));    
+             ShowContacts(group, 1, group.Count);
+             int fnameIndex = Getint("Enter First Name index", 1, group.Count) - 1;
+             int lnameIndex = Getint("Enter Last Name index", 1, group.Count) - 1;
+             int phoneIndex = Getint("Enter Phone index", 1, group.Count) - 1;
+             int emailIndex = Getint("Enter Email index", 1, group.Count) - 1;
+
+                ShowContacts(group, 1, group.Count);
+
+                Contact merged = new Contact();
+                merged.SetFname(group[fnameIndex].GetFname());
+                merged.SetLname(group[lnameIndex].GetLname());
+                merged.SetPhone(group[phoneIndex].GetPhone());
+                merged.SetEmail(group[emailIndex].GetEmail());
+
+                Console.WriteLine();
+                Console.WriteLine("Merged Contact:");
+                Console.WriteLine(new string('#', 80));
+                Console.WriteLine();
+
+
+               List<Contact> mergedLS = new List<Contact>() { merged };
+                ShowContacts(mergedLS, 1, 1);
+                Console.WriteLine();
+
+             if(Confirm("Do you want to merge these contacts?", NO))
+             {
+
+                   temp.Add(merged);
+                   Console.WriteLine("Operation successful: Contacts merged.");
+             }
+             else 
+             {
+                temp.AddRange(group);
+                 Console.WriteLine("Operation cancelled: Contacts not merged.");
+             }
+
+             PressEnterToContinue();
+            
+            } 
+            else 
+            {
+                temp.AddRange(group);
+            }
+
+        }
+
+        if(Confirm("Do you want to apply all merges to the contact list?", NO))
+        {
+            allContacts = FilteredContacts = temp;
+            page = 1;
+            Console.WriteLine("Operation successful: Contacts deduplicated.");
+        }
+        else
+        {
+            Console.WriteLine("Operation cancelled: Contacts not deduplicated.");
+
+        }
+
+        Console.WriteLine();
+        PressEnterToContinue();
+ }
+
+   
 
     private void Exit()
     {
